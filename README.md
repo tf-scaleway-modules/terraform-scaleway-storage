@@ -8,8 +8,6 @@
 [![OpenTofu | Terraform >= 1.11][terraform-badge]][terraform-url]
 [![Scaleway provider ~> 2.89][scaleway-badge]][scaleway-url]
 [![Latest release][release-badge]][release-url]
-[![Pipeline status][pipeline-badge]][pipeline-url]
-[![GitHub mirror][github-badge]][github-url]
 
 A **production-ready** Terraform/OpenTofu module for creating and managing Scaleway storage infrastructure including Object Storage (S3-compatible) and Block Storage (network-attached SSDs).
 
@@ -134,7 +132,8 @@ Rollback: pin `v3.0.0` and reverse the `moved` block.
 
 ```hcl
 module "storage" {
-  source = "git::https://gitlab.com/leminnov/terraform/modules/scaleway-storage.git?ref=v1.0.0"
+  source  = "tf-scaleway-modules/storage/scaleway"
+  version = "~> 4.0"
 
   project_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"  # null = provider default project
   region     = "fr-par"
@@ -157,7 +156,8 @@ output "bucket_endpoint" {
 
 ```hcl
 module "storage" {
-  source = "git::https://gitlab.com/leminnov/terraform/modules/scaleway-storage.git"
+  source  = "tf-scaleway-modules/storage/scaleway"
+  version = "~> 4.0"
 
   project_id = var.scw_project_id
   region     = "fr-par"
@@ -206,7 +206,8 @@ module "storage" {
 
 ```hcl
 module "website" {
-  source = "git::https://gitlab.com/leminnov/terraform/modules/scaleway-storage.git"
+  source  = "tf-scaleway-modules/storage/scaleway"
+  version = "~> 4.0"
 
   project_id = var.scw_project_id
   region     = "fr-par"
@@ -263,7 +264,8 @@ output "website_url" {
 
 ```hcl
 module "compliance" {
-  source = "git::https://gitlab.com/leminnov/terraform/modules/scaleway-storage.git"
+  source  = "tf-scaleway-modules/storage/scaleway"
+  version = "~> 4.0"
 
   project_id = var.scw_project_id
   region     = "fr-par"
@@ -292,7 +294,8 @@ module "compliance" {
 
 ```hcl
 module "storage" {
-  source = "git::https://gitlab.com/leminnov/terraform/modules/scaleway-storage.git"
+  source  = "tf-scaleway-modules/storage/scaleway"
+  version = "~> 4.0"
 
   project_id = var.scw_project_id
   region     = "fr-par"
@@ -343,7 +346,8 @@ module "storage" {
 
 ```hcl
 module "storage" {
-  source = "git::https://gitlab.com/leminnov/terraform/modules/scaleway-storage.git"
+  source  = "tf-scaleway-modules/storage/scaleway"
+  version = "~> 4.0"
 
   project_id = var.scw_project_id
   zone       = "fr-par-1"  # Default zone of the volumes; a volume can override it
@@ -399,7 +403,8 @@ output "app_volume_ids" {
 
 ```hcl
 module "storage" {
-  source = "git::https://gitlab.com/leminnov/terraform/modules/scaleway-storage.git"
+  source  = "tf-scaleway-modules/storage/scaleway"
+  version = "~> 4.0"
 
   project_id = var.scw_project_id
   zone       = "fr-par-1"
@@ -921,9 +926,5 @@ This module is provided "as is" without warranty of any kind. Always test in non
 [terraform-url]: https://opentofu.org
 [scaleway-badge]: https://img.shields.io/badge/Scaleway%20provider-~%3E%202.89-4F0599
 [scaleway-url]: https://registry.terraform.io/providers/scaleway/scaleway/latest
-[release-badge]: https://img.shields.io/gitlab/v/release/leminnov/terraform/modules/scaleway-storage?sort=semver&logo=gitlab
-[release-url]: https://gitlab.com/leminnov/terraform/modules/scaleway-storage/-/releases
-[pipeline-badge]: https://gitlab.com/leminnov/terraform/modules/scaleway-storage/badges/main/pipeline.svg
-[pipeline-url]: https://gitlab.com/leminnov/terraform/modules/scaleway-storage/-/pipelines?ref=main
-[github-badge]: https://img.shields.io/badge/GitHub-mirror-181717?logo=github
-[github-url]: https://github.com/tf-scaleway-modules/terraform-scaleway-storage
+[release-badge]: https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-storage?sort=semver&logo=github
+[release-url]: https://github.com/tf-scaleway-modules/terraform-scaleway-storage/releases
