@@ -28,8 +28,8 @@ context: |
   Object Storage buckets (count expansion, versioning, object lock, default
   server-side encryption, lifecycle, CORS, ACL, static website, bucket
   policies, object uploads) and Block Storage volumes and snapshots (QCOW2
-  export/import through Object Storage). Published on GitLab
-  (leminnov/terraform/modules/scaleway-storage); consumers pin a git tag
+  export/import through Object Storage). Published on GitHub
+  (tf-scaleway-modules/terraform-scaleway-storage); consumers pin a git tag
   (?ref=vX.Y.Z). Apache-2.0.
 
   Stack: HCL only. required_version >= 1.11.0 (OpenTofu and Terraform 1.11+). Provider

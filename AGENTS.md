@@ -3,8 +3,8 @@
 ## Project
 OpenTofu (>= 1.11.0) and Terraform (>= 1.11.0) module for Scaleway storage: Object Storage buckets (encryption,
 lifecycle, CORS, ACL, website, object lock, policies, objects) and Block Storage
-volumes and snapshots. Published on GitLab at
-`gitlab.com/leminnov/terraform/modules/scaleway-storage`; consumers pin a git tag. Planning uses OpenSpec (`openspec/`). Engineering
+volumes and snapshots. Published on GitHub at
+`github.com/tf-scaleway-modules/terraform-scaleway-storage`; consumers pin a git tag. Planning uses OpenSpec (`openspec/`). Engineering
 standards live in the `quality`, `repository` and `terraform` OpenSpec stores, the single
 source of truth; this file only routes to them.
 
