@@ -906,7 +906,7 @@ Changes are planned with [OpenSpec](https://github.com/Fission-AI/OpenSpec): `op
 2. Run `mise run spec-setup` once per machine to register the standards stores
 3. Create a feature branch and, for a behaviour change, plan it with `/openspec-propose`
 4. Make your changes with tests, then run `pre-commit run -a`, `tofu test` and `mise run spec-validate`
-5. Submit a merge request
+5. Open a pull request into `main` (the title follows Conventional Commits)
 
 ## License
 

@@ -81,20 +81,20 @@ Hooks executed (configured in `.pre-commit-config.yaml`):
 
 ## CI
 
-GitLab CI (`.gitlab-ci.yml` + `.gitlab/`) runs three validation jobs on every push:
+GitHub Actions (`.github/workflows/ci.yml`) runs these validation jobs on every pull request and push to `main`:
 
-1. **pre-commit** — full pre-commit run + `osv-scanner` for dependency vulns
-2. **validate:opentofu** — `tofu init -backend=false`, `tofu validate`, `tofu fmt -check -recursive`
-3. **validate:tflint** — `tflint --recursive` with `.tflint.hcl`
+1. **Pre-commit** — full pre-commit run + `osv-scanner` for dependency vulns
+2. **OpenTofu Validate** — `tofu init -backend=false`, `tofu validate`, `tofu fmt -check -recursive`
+3. **TFLint** — `tflint --recursive` with `.tflint.hcl`
 
-On semver tags (`v*.*.*`), `verify:changelog` checks that `CHANGELOG.md` is up to date with `git-cliff`, and `create:release` cuts a GitLab release. Tag a release with:
+The workflow also runs **OSV Scanner**, **Terraform Validate** and **OpenSpec** (`openspec validate --all --strict`) jobs. On semver tags (`v*.*.*`), `release.yml` checks that `CHANGELOG.md` is up to date with `git-cliff` and creates the GitHub release. Tag a release with:
 
 ```bash
 git tag v1.2.3
 git push origin v1.2.3
 ```
 
-GitHub Actions equivalents live in `.github/workflows/`.
+Pull request titles must follow Conventional Commits (`pr-title.yml`); pull requests are squash-merged into `main`.
 
 ## Adding a test
 

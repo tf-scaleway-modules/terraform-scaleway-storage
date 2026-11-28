@@ -1,5 +1,12 @@
 # Security
 
+## Reporting a vulnerability
+
+Do not open a public issue. Report it privately through
+[GitHub private vulnerability reporting](https://github.com/tf-scaleway-modules/terraform-scaleway-storage/security/advisories/new).
+See the [organization security policy](https://github.com/tf-scaleway-modules/.github/blob/main/SECURITY.md)
+for scope and response times.
+
 Security guidance for operators of this module. Read this before deploying to a production project.
 
 ## Secrets
@@ -63,7 +70,7 @@ Security guidance for operators of this module. Read this before deploying to a 
 
 ## Static analysis
 
-CI runs `pre-commit` (which executes `terraform_fmt`, `terraform_docs`, `terraform_tflint`) plus `validate:opentofu`, `validate:tflint`, and `osv-scanner` per `.gitlab/release.yml`. To extend with security-focused scanning:
+CI runs `pre-commit` (which executes `terraform_fmt`, `terraform_docs`, `terraform_tflint`) plus the OpenTofu, TFLint and OSV Scanner jobs of `.github/workflows/ci.yml`. To extend with security-focused scanning:
 
 ```bash
 # Misconfigurations
@@ -73,7 +80,3 @@ tfsec .
 # Compliance policies
 checkov -d .
 ```
-
-## Reporting vulnerabilities
-
-If you find a security issue in this module, open a confidential issue on the module's GitLab project rather than a public merge request.
