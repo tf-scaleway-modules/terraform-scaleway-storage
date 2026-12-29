@@ -83,11 +83,11 @@ Hooks executed (configured in `.pre-commit-config.yaml`):
 
 GitHub Actions (`.github/workflows/ci.yml`) runs these validation jobs on every pull request and push to `main`:
 
-1. **Pre-commit** — full pre-commit run + `osv-scanner` for dependency vulns
-2. **OpenTofu Validate** — `tofu init -backend=false`, `tofu validate`, `tofu fmt -check -recursive`
+1. **Pre-commit** — full pre-commit run
+2. **OpenTofu Validate** — `tofu init -backend=false`, `tofu validate`, `tofu fmt -check -recursive`, `tofu test`
 3. **TFLint** — `tflint --recursive` with `.tflint.hcl`
 
-The workflow also runs **OSV Scanner**, **Terraform Validate** and **OpenSpec** (`openspec validate --all --strict`) jobs. On semver tags (`v*.*.*`), `release.yml` checks that `CHANGELOG.md` is up to date with `git-cliff` and creates the GitHub release. Tag a release with:
+The workflow also runs **OSV Scanner**, **Terraform Validate**, **Validate Examples**, **Trivy** and **OpenSpec** (`openspec validate --all --strict`) jobs. The jobs are defined in the [shared workflows](https://github.com/tf-scaleway-modules/.github#shared-workflows). On semver tags (`v*.*.*`), `release.yml` checks that `CHANGELOG.md` is up to date with `git-cliff` and creates the GitHub release. Tag a release with:
 
 ```bash
 git tag v1.2.3
