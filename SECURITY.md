@@ -70,7 +70,7 @@ Security guidance for operators of this module. Read this before deploying to a 
 
 ## Static analysis
 
-CI runs `pre-commit` (which executes `terraform_fmt`, `terraform_docs`, `terraform_tflint`) plus the OpenTofu, TFLint and OSV Scanner jobs of `.github/workflows/ci.yml`. To extend with security-focused scanning:
+CI runs `pre-commit` (which executes `terraform_fmt`, `terraform_docs`, `terraform_tflint`) plus the OpenTofu, TFLint, Trivy and OSV Scanner jobs of `.github/workflows/ci.yml`. To run security scanners locally:
 
 ```bash
 # Misconfigurations
