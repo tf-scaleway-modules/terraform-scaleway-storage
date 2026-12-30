@@ -7,6 +7,7 @@ This module ships with a hermetic test suite using Terraform's native `.tftest.h
 | File                    | What it covers                                                                          |
 | ----------------------- | --------------------------------------------------------------------------------------- |
 | `tests/main.tftest.hcl` | Variable validations, count expansion in `locals.tf`, project/region/zone, tags, object lock, outputs |
+| `tests/examples.tftest.hcl` | Example parity: the module calls of `examples/` create the expected buckets, ACLs, website configuration, objects, volumes and snapshots, with the keys their outputs reference; also object lock, volume zones and tags |
 | `examples/minimal/`     | Smoke test: a single bucket configuration validates and plans cleanly                   |
 | `examples/complete/`    | Integration target: every feature wired together (Object + Block storage)               |
 
